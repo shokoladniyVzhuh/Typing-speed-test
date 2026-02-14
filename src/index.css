@@ -1,0 +1,113 @@
+
+body{
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Roboto', system-ui, sans-serif;
+}
+
+.header{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30%;
+}
+
+.title{
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.introText{
+    line-height: 1;
+}
+
+.introText p{
+    margin: 10px;
+}
+
+.lowerTitle{
+    font-size: 10px;
+}
+
+.title{
+    margin-bottom: 2px;
+}
+
+.menuBar{
+    display: grid;
+    color: #ffffff;
+    grid-template-columns: max-content max-content max-content 1fr max-content max-content;
+    column-gap: 16px;
+    align-items: center;
+}
+
+.buttonBar button{
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+.buttonBar button:hover{
+    background-color: #000000;
+    color: #5e83ae;
+    border-color: #5e83ae;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.buttonBar button.active{
+    background-color: #000000;
+    color: #5e83ae;
+    border-color: #5e83ae;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.mainField{
+    position: relative;
+}
+
+.taskText{
+    transition: filter 200ms ease , opacity 200ms ease;
+}
+
+
+.overlay{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    transition: opacity 200ms ease;
+}
+
+.mainField[data-started="false"] .taskText{
+    filter: blur(8px);
+    opacity: 0.7;
+    user-select: none;
+    pointer-events: none;
+}
+
+.mainField[data-started="false"] .overlay{
+    pointer-events: auto;
+    opacity:1;
+}
+
+.mainField[data-started="true"] .taskText{
+    filter: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mainField[data-started="true"] .overlay{
+    pointer-events: none;
+    opacity:0;
+}
+
+.startBtn{
+    padding: 16px 32px;
+    border-radius: 12px;
+    border: 0;
+    cursor: pointer;
+    /*background-color: ;*/
+}
